@@ -33,8 +33,9 @@
   body{margin:0;font-family:var(--font);font-weight:600;color:#fff;background:var(--red);letter-spacing:-.025em;line-height:1.05}
   a{color:inherit;text-decoration:none}
   :focus-visible{outline:3px solid #000;outline-offset:-3px}
-  .app{max-width:1200px;margin:0 auto;border-inline:var(--line) solid #fff}
-  .screen{height:100dvh;max-height:60rem;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  /* App a schermo intero: niente scroll di pagina, scorre solo la colonna .rail */
+  .app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 
   .top{display:grid;grid-template-columns:minmax(96px,20%) 1fr;border-bottom:var(--line) solid #fff}
   .logo{margin:0;padding:1rem;font-size:clamp(1.25rem,5.5vw,2rem);font-weight:700;line-height:.95;border-right:var(--line) solid #fff;display:flex;align-items:center}
@@ -57,27 +58,29 @@
   .viewer{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;min-height:0}
   .preview{margin:0;min-height:0}
   .preview img{display:block;width:100%;height:100%;object-fit:contain}
-  .caption{margin:0;padding:1.25rem;font-size:clamp(1rem,4.5vw,1.4rem);min-height:4.5rem;border-top:var(--line) solid #fff}
+  .capbar{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem;border-top:var(--line) solid #fff;padding:1.25rem}
+  .caption{margin:0;min-height:2.4rem;font-size:clamp(1rem,4.5vw,1.4rem)}
+  .info{font:inherit;font-size:1rem;color:inherit;background:none;border:var(--line) solid #fff;padding:.4rem .85rem;cursor:pointer}
+  .info:hover{background:#fff;color:var(--red)}
   .dl{display:grid;grid-template-columns:1fr 28%;min-height:3.75rem;border-top:var(--line) solid #fff;font-size:clamp(1.05rem,4.6vw,1.35rem)}
   .dl span:first-child{display:flex;align-items:center;padding:0 1.25rem}
   .arr{background:#fff;color:var(--red);display:grid;place-items:center;border-left:var(--line) solid #fff}
   .arr svg{width:70%;max-width:7rem;height:2rem}
 
-  footer{background:#000;padding:2.5rem 1.25rem 3rem;font-weight:500;letter-spacing:-.01em;line-height:1.4}
-  footer>div{max-width:42rem}
-  footer h2{margin:0 0 1rem;font-size:clamp(1.5rem,6vw,2.25rem);font-weight:700;line-height:1;letter-spacing:-.03em}
-  footer p{margin:0 0 1rem;font-size:1.05rem}
-  footer a{text-decoration:underline;text-underline-offset:3px}
+  dialog{width:min(42rem,92vw);max-height:86dvh;overflow:auto;margin:auto;padding:1.5rem;background:#000;color:#fff;border:var(--line) solid #fff;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog h2{margin:0 0 1rem;font-size:clamp(1.5rem,6vw,2.25rem);font-weight:700;line-height:1;letter-spacing:-.03em}
+  dialog p{margin:0 0 1rem;font-size:1.05rem}
+  dialog a{text-decoration:underline;text-underline-offset:3px}
+  dialog .close{font:inherit;color:inherit;background:none;border:var(--line) solid #fff;padding:.4rem .85rem;cursor:pointer}
+  dialog .close:hover{background:#fff;color:#000}
   @media (min-width:860px){
     .top,.stage{grid-template-columns:180px 1fr}
-    .screen{height:min(100dvh,56rem)}
-    footer{padding-inline:2rem}
   }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="screen">
     <header class="top">
       <h1 class="logo"><span>sghembe</span></h1>
       <a class="coffee" href="https://buymeacoffee.com/TUONOME" rel="noopener">
@@ -100,22 +103,20 @@
 
       <section class="viewer" aria-label="Anteprima del poster">
         <figure class="preview"><img id="preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte"></figure>
-        <p class="caption" id="caption">Testo del poster 01</p>
+        <div class="capbar"><p class="caption" id="caption">Testo del poster 01</p><button class="info" type="button" id="open-info">info</button></div>
         <a class="dl" id="dl-png" href="posters/png/sghembe-01.png" download="sghembe-01.png"><span>download png</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
         <a class="dl" id="dl-pdf" href="posters/pdf/sghembe-01.pdf" download="sghembe-01.pdf"><span>download pdf</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
       </section>
     </main>
-  </div>
 
-  <footer>
-    <div>
-      <h2>Free poster da scaricare e stampare</h2>
-      <p>Sghembe è una raccolta di poster vettoriali dal tratto storto e dai colori piatti. Sono free poster: scarichi il file in PNG o PDF ad alta risoluzione e lo stampi dove vuoi, a casa o in copisteria, in A3, A2 o 50×70 cm.</p>
-      <p>Puoi usarli per decorare una stanza, inquadrarli o farne un mockup.</p>
-      <!-- Licenza da confermare -->
-      <p>Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license noopener">CC BY 4.0</a>: usali liberamente, ti chiediamo solo di citare Sghembe.</p>
-    </div>
-  </footer>
+  <dialog id="info" aria-labelledby="info-title">
+    <h2 id="info-title">Free poster da scaricare e stampare</h2>
+    <p>Sghembe è una raccolta di poster vettoriali dal tratto storto e dai colori piatti. Sono free poster: scarichi il file in PNG o PDF ad alta risoluzione e lo stampi dove vuoi, a casa o in copisteria, in A3, A2 o 50×70 cm.</p>
+    <p>Puoi usarli per decorare una stanza, inquadrarli o farne un mockup.</p>
+    <!-- Licenza da confermare -->
+    <p>Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license noopener">CC BY 4.0</a>: usali liberamente, ti chiediamo solo di citare Sghembe.</p>
+    <button class="close" type="button" id="close-info">chiudi</button>
+  </dialog>
 </div>
 
 <script>
@@ -142,6 +143,10 @@
   });
   var start=thumbs.filter(function(t){return t.hash===location.hash;})[0];
   if(start){show(start);}
+  var dlg=document.getElementById('info');
+  document.getElementById('open-info').addEventListener('click',function(){dlg.showModal();});
+  document.getElementById('close-info').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
 })();
 </script>
 </body>
