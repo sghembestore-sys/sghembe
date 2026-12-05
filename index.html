@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  SGHEMBE – struttura cartelle prevista (GitHub Pages):
+    index.html
+    posters/thumb/sghembe-01.webp   (miniatura, ~400px)
+    posters/preview/sghembe-01.webp (anteprima grande, ~1200px)
+    posters/png/sghembe-01.png      (file da scaricare)
+    posters/pdf/sghembe-01.pdf      (file da scaricare)
+  Ora le immagini sono segnaposto neri: sostituisci src e data-full di ogni .thumb.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sghembe – free poster da scaricare in PNG e PDF</title>
+<meta name="description" content="Poster vettoriali gratuiti dal tratto storto e dai colori piatti. Scarica in PNG o PDF ad alta risoluzione e stampa dove vuoi.">
+<link rel="canonical" href="https://sghembe.store/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sghembe – free poster da scaricare e stampare">
+<meta property="og:description" content="Poster vettoriali gratuiti, minimali e storti. Download in PNG e PDF.">
+<meta property="og:url" content="https://sghembe.store/">
+<meta property="og:image" content="https://sghembe.store/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Sghembe","description":"Poster vettoriali gratuiti da scaricare in PNG e PDF.","inLanguage":"it"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Per cambiare font: modifica solo --font (es. "DM Sans", "Bricolage Grotesque", "Space Grotesk") e il link sopra */
+  :root{--red:#fa0000;--line:2px;--font:"Inter Tight",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{background:var(--red)}
+  body{margin:0;font-family:var(--font);font-weight:600;color:#fff;background:var(--red);letter-spacing:-.025em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid #000;outline-offset:-3px}
+  .app{max-width:1200px;margin:0 auto;border-inline:var(--line) solid #fff}
+  .screen{height:100dvh;max-height:60rem;display:grid;grid-template-rows:auto minmax(0,1fr)}
+
+  .top{display:grid;grid-template-columns:minmax(96px,20%) 1fr;border-bottom:var(--line) solid #fff}
+  .logo{margin:0;padding:1rem;font-size:clamp(1.25rem,5.5vw,2rem);font-weight:700;line-height:.95;border-right:var(--line) solid #fff;display:flex;align-items:center}
+  /* variante storta: .logo span{display:inline-block;transform:rotate(-2deg)} */
+  .coffee{display:grid;grid-template-columns:1fr 28%;font-size:clamp(1rem,4.6vw,1.35rem)}
+  .coffee:hover .bean,.dl:hover{background:var(--red);color:#fff}
+  .coffee:hover .say,.dl:hover .arr{background:#fff;color:var(--red)}
+  .say{display:flex;align-items:center;gap:1rem;padding:0 1rem}
+  .say svg{flex:1;min-width:2rem;height:1.5rem}
+  .bean{background:#fff;color:var(--red);display:grid;place-items:center;border-left:var(--line) solid #fff}
+  .bean svg{width:2.2rem;height:2.2rem}
+
+  .stage{display:grid;grid-template-columns:minmax(96px,20%) 1fr;min-height:0}
+  .rail{margin:0;padding:0;list-style:none;overflow-y:auto;border-right:var(--line) solid #fff}
+  .rail li{border-bottom:var(--line) solid #fff}
+  .thumb{display:block;padding:.75rem;background:var(--red)}
+  .thumb[aria-current="true"]{background:#fff}
+  .thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+
+  .viewer{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;min-height:0}
+  .preview{margin:0;min-height:0}
+  .preview img{display:block;width:100%;height:100%;object-fit:contain}
+  .caption{margin:0;padding:1.25rem;font-size:clamp(1rem,4.5vw,1.4rem);min-height:4.5rem;border-top:var(--line) solid #fff}
+  .dl{display:grid;grid-template-columns:1fr 28%;min-height:3.75rem;border-top:var(--line) solid #fff;font-size:clamp(1.05rem,4.6vw,1.35rem)}
+  .dl span:first-child{display:flex;align-items:center;padding:0 1.25rem}
+  .arr{background:#fff;color:var(--red);display:grid;place-items:center;border-left:var(--line) solid #fff}
+  .arr svg{width:70%;max-width:7rem;height:2rem}
+
+  footer{background:#000;padding:2.5rem 1.25rem 3rem;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+  footer>div{max-width:42rem}
+  footer h2{margin:0 0 1rem;font-size:clamp(1.5rem,6vw,2.25rem);font-weight:700;line-height:1;letter-spacing:-.03em}
+  footer p{margin:0 0 1rem;font-size:1.05rem}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  @media (min-width:860px){
+    .top,.stage{grid-template-columns:180px 1fr}
+    .screen{height:min(100dvh,56rem)}
+    footer{padding-inline:2rem}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="screen">
+    <header class="top">
+      <h1 class="logo"><span>sghembe</span></h1>
+      <a class="coffee" href="https://buymeacoffee.com/TUONOME" rel="noopener">
+        <span class="say">buy me<br>a coffee
+          <svg viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H150M134 4l16 16-16 16"/></svg>
+        </span>
+        <span class="bean"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="30" rx="13" ry="17" transform="rotate(-35 24 30)"/><ellipse cx="42" cy="36" rx="13" ry="17" transform="rotate(-35 42 36)"/><path d="M14 44c12-4 14-16 22-26"/></svg></span>
+      </a>
+    </header>
+
+    <main class="stage">
+      <nav aria-label="Poster"><ul class="rail">
+        <li><a class="thumb" id="poster-01" href="#poster-01" aria-current="true" data-alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 01" data-png="posters/png/sghembe-01.png" data-pdf="posters/pdf/sghembe-01.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 01" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-02" href="#poster-02" data-alt="Poster Sghembe 02: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 02" data-png="posters/png/sghembe-02.png" data-pdf="posters/pdf/sghembe-02.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 02" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-03" href="#poster-03" data-alt="Poster Sghembe 03: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 03" data-png="posters/png/sghembe-03.png" data-pdf="posters/pdf/sghembe-03.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 03" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-04" href="#poster-04" data-alt="Poster Sghembe 04: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 04" data-png="posters/png/sghembe-04.png" data-pdf="posters/pdf/sghembe-04.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 04" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-05" href="#poster-05" data-alt="Poster Sghembe 05: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 05" data-png="posters/png/sghembe-05.png" data-pdf="posters/pdf/sghembe-05.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 05" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-06" href="#poster-06" data-alt="Poster Sghembe 06: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 06" data-png="posters/png/sghembe-06.png" data-pdf="posters/pdf/sghembe-06.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 06" width="300" height="400"></a></li>
+      </ul></nav>
+
+      <section class="viewer" aria-label="Anteprima del poster">
+        <figure class="preview"><img id="preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte"></figure>
+        <p class="caption" id="caption">Testo del poster 01</p>
+        <a class="dl" id="dl-png" href="posters/png/sghembe-01.png" download="sghembe-01.png"><span>download png</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
+        <a class="dl" id="dl-pdf" href="posters/pdf/sghembe-01.pdf" download="sghembe-01.pdf"><span>download pdf</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div>
+      <h2>Free poster da scaricare e stampare</h2>
+      <p>Sghembe è una raccolta di poster vettoriali dal tratto storto e dai colori piatti. Sono free poster: scarichi il file in PNG o PDF ad alta risoluzione e lo stampi dove vuoi, a casa o in copisteria, in A3, A2 o 50×70 cm.</p>
+      <p>Puoi usarli per decorare una stanza, inquadrarli o farne un mockup.</p>
+      <!-- Licenza da confermare -->
+      <p>Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="license noopener">CC BY 4.0</a>: usali liberamente, ti chiediamo solo di citare Sghembe.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var thumbs=[].slice.call(document.querySelectorAll('.thumb'));
+  var img=document.getElementById('preview'),cap=document.getElementById('caption'),
+      png=document.getElementById('dl-png'),pdf=document.getElementById('dl-pdf');
+  function name(p){return p.split('/').pop();}
+  function show(a){
+    thumbs.forEach(function(t){t.removeAttribute('aria-current');});
+    a.setAttribute('aria-current','true');
+    img.src=a.dataset.full||a.querySelector('img').src;
+    img.alt=a.dataset.alt;
+    cap.textContent=a.dataset.text;
+    png.href=a.dataset.png;png.setAttribute('download',name(a.dataset.png));
+    pdf.href=a.dataset.pdf;pdf.setAttribute('download',name(a.dataset.pdf));
+  }
+  thumbs.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      show(a);
+      history.replaceState(null,'',a.hash);
+    });
+  });
+  var start=thumbs.filter(function(t){return t.hash===location.hash;})[0];
+  if(start){show(start);}
+})();
+</script>
+</body>
+</html>
