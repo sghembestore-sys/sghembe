@@ -37,33 +37,39 @@
   /* App a schermo intero: niente scroll di pagina, scorre solo la colonna .rail */
   .app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 
-  .top{display:grid;grid-template-columns:minmax(96px,20%) 1fr;border-bottom:var(--line) solid #fff}
-  .logo{margin:0;padding:1rem;font-size:clamp(1.25rem,5.5vw,2rem);font-weight:700;line-height:.95;border-right:var(--line) solid #fff;display:flex;align-items:center}
-  /* variante storta: .logo span{display:inline-block;transform:rotate(-2deg)} */
-  .coffee{display:grid;grid-template-columns:1fr 28%;font-size:clamp(1rem,4.6vw,1.35rem)}
-  .coffee:hover .bean,.dl:hover{background:var(--red);color:#fff}
-  .coffee:hover .say,.dl:hover .arr{background:#fff;color:var(--red)}
-  .say{display:flex;align-items:center;gap:1rem;padding:0 1rem}
-  .say svg{flex:1;min-width:2rem;height:1.5rem}
-  .bean{background:#fff;color:var(--red);display:grid;place-items:center;border-left:var(--line) solid #fff}
-  .bean svg{width:2.2rem;height:2.2rem}
+  :root{--hh:clamp(3.75rem,10dvh,5.5rem);--wc:var(--hh);--d:clamp(7rem,30vw,13rem);--fs:clamp(.9rem,3.8vw,1.3rem)}
+  /* --wc = larghezza cella bianca dei chicchi, uguale a quella del menu (riusata dai download); --d = larghezza della zona testi, misurata dal bordo della cella bianca: i testi di caffè e download partono dallo stesso punto */
+  .top{display:grid;grid-template-columns:minmax(96px,20%) 1fr var(--hh);height:var(--hh);border-bottom:var(--line) solid #fff}
+  .logo{margin:0;padding:0 .75rem;font-size:clamp(1rem,4.4vw,1.6rem);font-weight:600;border-right:var(--line) solid #fff;display:flex;align-items:center}
+  .coffee{display:grid;grid-template-columns:1fr var(--wc);min-width:0;font-size:var(--fs)}
+  .say{display:flex;justify-content:flex-end;min-width:0}
+  .zone{display:flex;align-items:center;gap:.5rem;flex:none;width:var(--d);max-width:100%;height:100%;white-space:nowrap}
+  /* freccia unica: asta + punta in un solo path, punta alta quanto la casella */
+  .arrow{display:block;flex:1;min-width:0;height:100%}
+  .bean{background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;gap:.4rem}
+  .bean svg{height:2.2rem;width:auto}
+  .menu{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+  .menu svg{width:44%;height:44%}
+  .coffee:hover .say,.menu:hover,.dl:hover{background:#fff;color:var(--red)}
+  .coffee:hover .bean,.dl:hover .arr{background:var(--red);color:#fff}
 
-  .stage{display:grid;grid-template-columns:minmax(96px,20%) 1fr;min-height:0}
-  .rail{margin:0;padding:0;list-style:none;overflow-y:auto;border-right:var(--line) solid #fff}
+  .stage{display:grid;grid-template-columns:minmax(96px,20%) 1fr;grid-template-rows:minmax(0,1fr);min-height:0}
+  .stage>nav{min-height:0}
+  .rail{height:100%;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;border-right:var(--line) solid #fff}
   .rail li{border-bottom:var(--line) solid #fff}
   .thumb{display:block;padding:.75rem;background:var(--red)}
   .thumb[aria-current="true"]{background:#fff}
-  .thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+  .thumb img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
 
-  .viewer{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;min-height:0}
-  .preview{margin:0;min-height:0}
-  .preview img{display:block;width:100%;height:100%;object-fit:contain}
-  .capbar{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem;border-top:var(--line) solid #fff;padding:1.25rem}
-  .caption{margin:0;min-height:2.4rem;font-size:clamp(1rem,4.5vw,1.4rem)}
-  .info{font:inherit;font-size:1rem;color:inherit;background:none;border:var(--line) solid #fff;padding:.4rem .85rem;cursor:pointer}
-  .info:hover{background:#fff;color:var(--red)}
-  .dl{display:grid;grid-template-columns:1fr 28%;min-height:3.75rem;border-top:var(--line) solid #fff;font-size:clamp(1.05rem,4.6vw,1.35rem)}
-  .dl span:first-child{display:flex;align-items:center;padding:0 1.25rem}
+  .viewer{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}
+  .preview{margin:0;min-height:0;position:relative}
+  .preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .dl{display:grid;grid-template-columns:1fr calc(var(--wc) + var(--hh));min-height:clamp(2.75rem,8dvh,3.75rem);border-top:var(--line) solid #fff;font-size:var(--fs)}
+  .dl span:first-child{display:flex;align-items:center;justify-content:flex-end;white-space:nowrap}
+  .dl b{flex:none;width:var(--d);max-width:100%;font-weight:inherit}
+  .dl+.dl{border-top:0}
+  .dl+.dl span:first-child{border-top:var(--line) solid #fff}
+  .dl+.dl .arr{border-top:var(--line) solid var(--red)}
   .arr{background:#fff;color:var(--red);display:grid;place-items:center;border-left:var(--line) solid #fff}
   .arr svg{width:70%;max-width:7rem;height:2rem}
 
@@ -75,37 +81,36 @@
   dialog .close{font:inherit;color:inherit;background:none;border:var(--line) solid #fff;padding:.4rem .85rem;cursor:pointer}
   dialog .close:hover{background:#fff;color:#000}
   @media (min-width:860px){
-    .top,.stage{grid-template-columns:180px 1fr}
+    .top{grid-template-columns:180px 1fr var(--hh)}
+    .stage{grid-template-columns:180px 1fr}
   }
 </style>
 </head>
 <body>
 <div class="app">
     <header class="top">
-      <h1 class="logo"><span>sghembe</span></h1>
+      <h1 class="logo"><span>Sghembe</span></h1>
       <a class="coffee" href="https://buymeacoffee.com/TUONOME" rel="noopener">
-        <span class="say">buy me<br>a coffee
-          <svg viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H150M134 4l16 16-16 16"/></svg>
-        </span>
+        <span class="say"><span class="zone"><span>buy me<br>a coffee</span><svg class="arrow" viewBox="0 0 1200 100" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 50H1197M1169 0L1197 50L1169 100"/></svg></span></span>
         <span class="bean"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="30" rx="13" ry="17" transform="rotate(-35 24 30)"/><ellipse cx="42" cy="36" rx="13" ry="17" transform="rotate(-35 42 36)"/><path d="M14 44c12-4 14-16 22-26"/></svg></span>
       </a>
+      <button class="menu" type="button" id="open-info" aria-label="Info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
     </header>
 
     <main class="stage">
       <nav aria-label="Poster"><ul class="rail">
-        <li><a class="thumb" id="poster-01" href="#poster-01" aria-current="true" data-alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 01" data-png="posters/png/sghembe-01.png" data-pdf="posters/pdf/sghembe-01.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 01" width="300" height="400"></a></li>
-        <li><a class="thumb" id="poster-02" href="#poster-02" data-alt="Poster Sghembe 02: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 02" data-png="posters/png/sghembe-02.png" data-pdf="posters/pdf/sghembe-02.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 02" width="300" height="400"></a></li>
-        <li><a class="thumb" id="poster-03" href="#poster-03" data-alt="Poster Sghembe 03: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 03" data-png="posters/png/sghembe-03.png" data-pdf="posters/pdf/sghembe-03.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 03" width="300" height="400"></a></li>
-        <li><a class="thumb" id="poster-04" href="#poster-04" data-alt="Poster Sghembe 04: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 04" data-png="posters/png/sghembe-04.png" data-pdf="posters/pdf/sghembe-04.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 04" width="300" height="400"></a></li>
-        <li><a class="thumb" id="poster-05" href="#poster-05" data-alt="Poster Sghembe 05: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 05" data-png="posters/png/sghembe-05.png" data-pdf="posters/pdf/sghembe-05.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 05" width="300" height="400"></a></li>
-        <li><a class="thumb" id="poster-06" href="#poster-06" data-alt="Poster Sghembe 06: illustrazione vettoriale minimale con linee storte" data-text="Testo del poster 06" data-png="posters/png/sghembe-06.png" data-pdf="posters/pdf/sghembe-06.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 06" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-01" href="#poster-01" aria-current="true" data-alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-01.png" data-pdf="posters/pdf/sghembe-01.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 01" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-02" href="#poster-02" data-alt="Poster Sghembe 02: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-02.png" data-pdf="posters/pdf/sghembe-02.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 02" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-03" href="#poster-03" data-alt="Poster Sghembe 03: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-03.png" data-pdf="posters/pdf/sghembe-03.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 03" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-04" href="#poster-04" data-alt="Poster Sghembe 04: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-04.png" data-pdf="posters/pdf/sghembe-04.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 04" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-05" href="#poster-05" data-alt="Poster Sghembe 05: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-05.png" data-pdf="posters/pdf/sghembe-05.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 05" width="300" height="400"></a></li>
+        <li><a class="thumb" id="poster-06" href="#poster-06" data-alt="Poster Sghembe 06: illustrazione vettoriale minimale con linee storte" data-png="posters/png/sghembe-06.png" data-pdf="posters/pdf/sghembe-06.pdf"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster 06" width="300" height="400"></a></li>
       </ul></nav>
 
       <section class="viewer" aria-label="Anteprima del poster">
         <figure class="preview"><img id="preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4'/%3E%3C/svg%3E" alt="Poster Sghembe 01: illustrazione vettoriale minimale con linee storte"></figure>
-        <div class="capbar"><p class="caption" id="caption">Testo del poster 01</p><button class="info" type="button" id="open-info">info</button></div>
-        <a class="dl" id="dl-png" href="posters/png/sghembe-01.png" download="sghembe-01.png"><span>download png</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
-        <a class="dl" id="dl-pdf" href="posters/pdf/sghembe-01.pdf" download="sghembe-01.pdf"><span>download pdf</span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
+                <a class="dl" id="dl-png" href="posters/png/sghembe-01.png" download="sghembe-01.png"><span><b>download png</b></span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
+        <a class="dl" id="dl-pdf" href="posters/pdf/sghembe-01.pdf" download="sghembe-01.pdf"><span><b>download pdf</b></span><span class="arr"><svg viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2.5" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6l71 30 71-30M75 2v34"/></svg></span></a>
       </section>
     </main>
 
@@ -122,7 +127,7 @@
 <script>
 (function(){
   var thumbs=[].slice.call(document.querySelectorAll('.thumb'));
-  var img=document.getElementById('preview'),cap=document.getElementById('caption'),
+  var img=document.getElementById('preview'),
       png=document.getElementById('dl-png'),pdf=document.getElementById('dl-pdf');
   function name(p){return p.split('/').pop();}
   function show(a){
@@ -130,7 +135,6 @@
     a.setAttribute('aria-current','true');
     img.src=a.dataset.full||a.querySelector('img').src;
     img.alt=a.dataset.alt;
-    cap.textContent=a.dataset.text;
     png.href=a.dataset.png;png.setAttribute('download',name(a.dataset.png));
     pdf.href=a.dataset.pdf;pdf.setAttribute('download',name(a.dataset.pdf));
   }
